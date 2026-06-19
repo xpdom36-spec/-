@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โปรซาน | สูตรปุ๋ยยางพารา และปุ๋ยทาหน้ายาง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest-900:#0E2420;
+    --forest-800:#143229;
+    --forest-700:#1C4036;
+    --forest-600:#27523F;
+    --leaf-500:#5C8A5E;
+    --gold-600:#B5872E;
+    --gold-500:#C99A3B;
+    --gold-300:#E4C272;
+    --gold-100:#F3E3B8;
+    --bark-600:#7A4B2A;
+    --bark-400:#A6754A;
+    --cream-100:#F6F1E3;
+    --cream-50:#FBF8F0;
+    --ink-900:#1C2620;
+    --ink-700:#3A4A3E;
+    --sage-300:#BDD0BE;
+    --line:rgba(255,255,255,0.12);
+    --shadow: 0 18px 40px -16px rgba(14,36,32,0.35);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Noto Sans Thai', sans-serif;
+    color:var(--ink-900);
+    background:var(--cream-50);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,h4{
+    font-family:'Noto Serif Thai', serif;
+    margin:0;
+    font-weight:700;
+    letter-spacing:0.2px;
+  }
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.5px;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;height:2px;
+    background:currentColor;
+    display:inline-block;
+  }
+  section{position:relative;}
+  .section-pad{padding:88px 0;}
+  @media (max-width:720px){ .section-pad{padding:60px 0;} }
+
+  /* reveal animation */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:60;
+    background:rgba(14,36,32,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:74px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    color:var(--cream-100);
+  }
+  .brand .mark{
+    width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(150deg,var(--gold-300),var(--gold-600));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Noto Serif Thai',serif; font-weight:700; color:var(--forest-900);
+    font-size:15px;
+  }
+  .brand .name{font-family:'Noto Serif Thai',serif; font-weight:700; font-size:19px;}
+  .brand .name small{display:block; font-family:'Noto Sans Thai',sans-serif; font-weight:400; font-size:11px; color:var(--sage-300); letter-spacing:1px;}
+
+  .nav-links{
+    display:flex; gap:34px; align-items:center;
+    list-style:none; margin:0; padding:0;
+  }
+  .nav-links a{
+    color:var(--sage-300);
+    font-size:15px; font-weight:500;
+    position:relative;
+    padding:6px 0;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover, .nav-links a.active{color:var(--cream-50);}
+  .nav-links a.active::after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:100%; height:2px;
+    background:var(--gold-300);
+  }
+  .nav-cta{
+    background:var(--gold-500);
+    color:var(--forest-900) !important;
+    font-weight:700;
+    padding:10px 20px;
+    border-radius:30px;
+    font-size:14px;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--gold-300);}
+  .nav-toggle{display:none; background:none; border:none; color:var(--cream-100); padding:6px;}
+  .nav-toggle svg{width:26px;height:26px;}
+
+  @media (max-width:880px){
+    .nav-links{
+      position:absolute; top:74px; left:0; right:0;
+      background:var(--forest-800);
+      flex-direction:column; align-items:flex-start;
+      gap:0; padding:8px 28px 18px;
+      border-bottom:1px solid var(--line);
+      display:none;
+    }
+    .nav-links.open{display:flex;}
+    .nav-links a{width:100%; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.06);}
+    .nav-cta{margin-top:10px;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 15%, rgba(197,154,59,0.16), transparent 60%),
+      linear-gradient(165deg, var(--forest-800) 0%, var(--forest-900) 70%);
+    color:var(--cream-50);
+    overflow:hidden;
+    padding:84px 0 0;
+  }
+  .leaf-pattern{
+    position:absolute; inset:0; opacity:0.07; pointer-events:none;
+    background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><path d="M60 14c14 10 26 26 26 46 0 16-12 30-26 36-14-6-26-20-26-36 0-20 12-36 26-46z" fill="none" stroke="%23E4C272" stroke-width="1.4"/><path d="M60 22v68M60 40c-10 4-16 12-18 20M60 40c10 4 16 12 18 20" stroke="%23E4C272" stroke-width="1.1" fill="none"/></svg>');
+    background-size:120px 120px;
+  }
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.05fr 0.95fr;
+    gap:40px; align-items:center;
+    padding-bottom:60px;
+  }
+  .hero h1{
+    font-size:clamp(34px,4.4vw,54px);
+    line-height:1.18;
+    color:var(--cream-50);
+    margin:18px 0 22px;
+  }
+  .hero h1 .accent{color:var(--gold-300);}
+  .hero p.lead{
+    font-size:17px; line-height:1.8; color:var(--sage-300);
+    max-width:480px; margin:0 0 30px;
+  }
+  .hero-eyebrow{color:var(--gold-300);}
+  .btn-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:42px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; border-radius:30px;
+    font-weight:700; font-size:15px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .2s ease, background .2s ease, color .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--gold-500); color:var(--forest-900);}
+  .btn-primary:hover{background:var(--gold-300);}
+  .btn-ghost{border-color:rgba(246,241,227,0.35); color:var(--cream-50);}
+  .btn-ghost:hover{border-color:var(--gold-300); color:var(--gold-300);}
+
+  .hero-stats{
+    display:flex; gap:34px; flex-wrap:wrap;
+    border-top:1px solid var(--line);
+    padding-top:26px;
+  }
+  .hero-stats .stat b{
+    display:block; font-family:'Noto Serif Thai',serif;
+    font-size:24px; color:var(--gold-300);
+  }
+  .hero-stats .stat span{font-size:13px; color:var(--sage-300);}
+
+  .hero-art{
+    position:relative; display:flex; justify-content:center; align-items:flex-end;
+    height:100%;
+  }
+  .hero-art img{
+    width:100%; max-width:300px;
+    filter:drop-shadow(0 30px 40px rgba(0,0,0,0.45));
+  }
+  .drip-cup{
+    position:absolute; right:14%; bottom:6%;
+    width:64px; height:auto; opacity:0.9;
+  }
+  .drop{
+    position:absolute; left:50%; top:62%;
+    width:6px; height:9px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    background:var(--cream-50);
+    animation:drip 2.6s ease-in infinite;
+    opacity:0;
+  }
+  @keyframes drip{
+    0%{transform:translate(-50%,0) scale(1); opacity:0;}
+    8%{opacity:0.9;}
+    70%{transform:translate(-50%,46px) scale(0.8); opacity:0.7;}
+    85%{opacity:0;}
+    100%{opacity:0;}
+  }
+  @media (prefers-reduced-motion: reduce){ .drop{animation:none; display:none;} }
+
+  .value-strip{
+    position:relative; z-index:2;
+    background:var(--forest-900);
+    border-top:1px solid var(--line);
+  }
+  .value-strip .wrap{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:1px; background:var(--line);
+  }
+  .value-item{
+    background:var(--forest-900);
+    padding:24px 18px;
+    display:flex; align-items:flex-start; gap:12px;
+  }
+  .value-item svg{flex:none; width:26px;height:26px; color:var(--gold-300); margin-top:2px;}
+  .value-item b{display:block; color:var(--cream-50); font-size:14.5px; margin-bottom:3px;}
+  .value-item span{display:block; color:var(--sage-300); font-size:12.5px; line-height:1.5;}
+  @media (max-width:880px){ .value-strip .wrap{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr; padding-bottom:36px;}
+    .hero-art{order:-1; max-width:220px; margin:0 auto 10px;}
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .head{
+    max-width:640px; margin-bottom:48px;
+  }
+  .head .eyebrow{color:var(--gold-600);}
+  .head h2{font-size:clamp(26px,3vw,36px); margin:14px 0 14px; color:var(--ink-900);}
+  .head p{font-size:16px; line-height:1.8; color:var(--ink-700); margin:0;}
+  .on-dark .head .eyebrow{color:var(--gold-300);}
+  .on-dark .head h2{color:var(--cream-50);}
+  .on-dark .head p{color:var(--sage-300);}
+
+  /* ---------- FORMULAS ---------- */
+  .formulas{background:var(--cream-50);}
+  .legend{
+    display:flex; gap:22px; flex-wrap:wrap;
+    margin:-18px 0 40px;
+    font-size:13px; color:var(--ink-700);
+  }
+  .legend span{display:inline-flex; align-items:center; gap:7px;}
+  .legend i{width:11px;height:11px;border-radius:3px; display:inline-block;}
+  .dot-n{background:var(--leaf-500);}
+  .dot-p{background:var(--bark-400);}
+  .dot-k{background:var(--gold-500);}
+
+  .formula-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:22px;
+  }
+  @media (max-width:880px){ .formula-grid{grid-template-columns:1fr;} }
+
+  .f-card{
+    background:var(--cream-100);
+    border:1px solid rgba(28,38,32,0.08);
+    border-radius:18px;
+    padding:28px 28px 26px;
+    box-shadow:var(--shadow);
+  }
+  .f-top{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:6px;}
+  .f-num{
+    font-size:30px; font-weight:700; letter-spacing:1px;
+    color:var(--ink-900);
+  }
+  .f-tag{
+    flex:none;
+    background:var(--forest-800); color:var(--cream-100);
+    font-size:11.5px; font-weight:600; letter-spacing:0.4px;
+    padding:6px 12px; border-radius:30px; white-space:nowrap;
+  }
+  .f-name{font-size:14px; color:var(--bark-600); font-weight:600; margin-bottom:18px;}
+
+  .ratio-bar{
+    display:flex; height:14px; border-radius:8px; overflow:hidden;
+    margin-bottom:8px; background:rgba(28,38,32,0.06);
+  }
+  .ratio-bar .seg{height:100%;}
+  .seg-n{background:var(--leaf-500);}
+  .seg-p{background:var(--bark-400);}
+  .seg-k{background:var(--gold-500);}
+  .ratio-labels{
+    display:flex; justify-content:space-between;
+    font-size:11.5px; color:var(--ink-700); margin-bottom:20px;
+  }
+
+  .f-body p{font-size:14.5px; line-height:1.75; color:var(--ink-700); margin:0 0 12px;}
+  .f-body .label{font-weight:700; color:var(--ink-900);}
+  .f-note{
+    font-size:13px; color:var(--bark-600);
+    background:rgba(122,75,42,0.08);
+    border-radius:10px; padding:10px 12px;
+    line-height:1.6;
+  }
+
+  /* ---------- GUIDE / TIMELINE ---------- */
+  .guide{
+    background:var(--forest-800);
+    color:var(--cream-50);
+  }
+  .timeline{display:flex; flex-direction:column; gap:0;}
+  .t-row{
+    display:grid; grid-template-columns:140px 1fr;
+    gap:28px;
+    padding:30px 0;
+    border-top:1px solid var(--line);
+  }
+  .t-row:first-of-type{border-top:1px solid var(--line);}
+  .t-age{font-family:'JetBrains Mono',monospace;}
+  .t-age b{display:block; font-size:26px; color:var(--gold-300);}
+  .t-age span{font-size:12.5px; color:var(--sage-300);}
+  .t-content h4{font-size:19px; color:var(--cream-50); margin-bottom:8px; font-family:'Noto Serif Thai',serif;}
+  .t-content p{font-size:14.5px; color:var(--sage-300); line-height:1.75; margin:0 0 12px; max-width:680px;}
+  .t-chips{display:flex; gap:10px; flex-wrap:wrap;}
+  .chip{
+    font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;
+    background:rgba(228,194,114,0.12); color:var(--gold-300);
+    border:1px solid rgba(228,194,114,0.35);
+    padding:6px 12px; border-radius:8px;
+  }
+  @media (max-width:680px){ .t-row{grid-template-columns:1fr; gap:8px;} }
+
+  .guide-foot{
+    margin-top:36px; padding-top:26px; border-top:1px solid var(--line);
+    display:flex; gap:16px; align-items:flex-start;
+  }
+  .guide-foot svg{flex:none; width:24px; height:24px; color:var(--gold-300); margin-top:2px;}
+  .guide-foot p{font-size:14.5px; color:var(--sage-300); line-height:1.8; margin:0;}
+  .guide-foot b{color:var(--cream-50);}
+
+  /* ---------- PRODUCT ---------- */
+  .product{background:var(--cream-100);}
+  .product-grid{
+    display:grid; grid-template-columns:0.85fr 1.15fr;
+    gap:54px; align-items:center;
+  }
+  @media (max-width:880px){ .product-grid{grid-template-columns:1fr; gap:32px;} }
+  .product-photo{
+    position:relative;
+    display:flex; justify-content:center;
+  }
+  .product-photo .ring{
+    position:absolute; inset:0;
+    border:1.5px dashed rgba(122,75,42,0.3);
+    border-radius:50%;
+    width:340px; height:340px; margin:auto;
+  }
+  .product-photo img{width:260px; filter:drop-shadow(0 24px 30px rgba(28,38,32,0.25));}
+  .price-tag{
+    position:absolute; top:6%; right:6%;
+    background:var(--forest-800); color:var(--cream-50);
+    border-radius:50%; width:84px; height:84px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    box-shadow:var(--shadow);
+  }
+  .price-tag b{font-family:'JetBrains Mono',monospace; font-size:19px; color:var(--gold-300);}
+  .price-tag span{font-size:10px; color:var(--sage-300);}
+
+  .product-feats{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin:28px 0 28px;
+  }
+  @media (max-width:520px){ .product-feats{grid-template-columns:1fr;} }
+  .pf-card{
+    background:var(--cream-50); border-radius:14px; padding:18px 18px 16px;
+    border:1px solid rgba(28,38,32,0.07);
+  }
+  .pf-card svg{width:22px;height:22px; color:var(--leaf-500); margin-bottom:10px;}
+  .pf-card b{display:block; font-size:14.5px; margin-bottom:5px; color:var(--ink-900);}
+  .pf-card span{display:block; font-size:12.5px; color:var(--ink-700); line-height:1.55;}
+
+  .spec-row{
+    display:flex; gap:28px; flex-wrap:wrap;
+    border-top:1px solid rgba(28,38,32,0.1);
+    border-bottom:1px solid rgba(28,38,32,0.1);
+    padding:18px 0; margin-bottom:28px;
+  }
+  .spec-row div b{display:block; font-size:15px; color:var(--ink-900); font-family:'JetBrains Mono',monospace;}
+  .spec-row div span{font-size:12px; color:var(--ink-700);}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{background:var(--forest-900); color:var(--cream-50);}
+  .contact-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:50px;}
+  @media (max-width:780px){ .contact-grid{grid-template-columns:1fr; gap:34px;} }
+  .contact h2{font-size:30px; color:var(--cream-50); margin-bottom:14px;}
+  .contact p{color:var(--sage-300); line-height:1.8; max-width:440px; margin:0 0 26px;}
+  .contact-actions{display:flex; gap:14px; flex-wrap:wrap;}
+
+  .contact-card{
+    background:var(--forest-800); border:1px solid var(--line);
+    border-radius:16px; padding:26px;
+  }
+  .c-row{display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid var(--line);}
+  .c-row:last-child{border-bottom:none;}
+  .c-row .ic{
+    width:42px;height:42px;border-radius:50%; flex:none;
+    background:rgba(228,194,114,0.12);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .c-row .ic svg{width:20px;height:20px; color:var(--gold-300);}
+  .c-row b{display:block; font-size:15px; color:var(--cream-50);}
+  .c-row span{display:block; font-size:12.5px; color:var(--sage-300);}
+
+  .foot-bar{
+    border-top:1px solid var(--line);
+    margin-top:60px; padding-top:24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:12.5px; color:var(--sage-300);
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">ป</span>
+      <span class="name">โปรซาน<small>PROSAN · ยางพารา</small></span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="เปิดเมนู">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-nav>หน้าแรก</a></li>
+      <li><a href="#formulas" data-nav>สูตรปุ๋ย</a></li>
+      <li><a href="#guide" data-nav>วิเคราะห์การใช้งาน</a></li>
+      <li><a href="#product" data-nav>โปรซาน</a></li>
+      <li><a href="#contact" class="nav-cta">สั่งซื้อ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO / HOME ============ -->
+<section class="hero" id="home">
+  <div class="leaf-pattern"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal is-visible">
+        <span class="eyebrow hero-eyebrow">คู่มือบำรุงสวนยางพารา</span>
+        <h1>ใส่ปุ๋ยให้ถูก<span class="accent">สูตร</span><br>ดูแลหน้ายางให้ถูก<span class="accent">วิธี</span></h1>
+        <p class="lead">รวมสูตรปุ๋ยหลักสำหรับต้นยางแต่ละช่วงวัย พร้อมวิเคราะห์ว่าควรใส่สูตรไหน ตอนไหน และแนะนำ <b style="color:var(--cream-50)">โปรซาน</b> ปุ๋ยทาหน้ายาง ที่ช่วยฟื้นฟูหน้ายางและเพิ่มปริมาณน้ำยางควบคู่กับการใส่ปุ๋ยทางราก</p>
+        <div class="btn-row">
+          <a href="#formulas" class="btn btn-primary">ดูสูตรปุ๋ยทั้งหมด</a>
+          <a href="#guide" class="btn btn-ghost">ใส่ตรงไหน ตอนไหนดี</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>4</b><span>สูตรปุ๋ยหลักที่ใช้ได้จริง</span></div>
+          <div class="stat"><b>500 มล.</b><span>โปรซาน 1 ขวด ใช้ได้ ~1,500 ต้น</span></div>
+          <div class="stat"><b>3</b><span>ช่วงอายุต้นยางที่ต้องดูแลต่างกัน</span></div>
+        </div>
+      </div>
+      <div class="hero-art reveal is-visible">
+        <img src="data:image/png;base64,__BOTTLE_IMG__" alt="ขวดโปรซาน ปุ๋ยทาหน้ายาง">
+        <div class="drop"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="value-strip">
+    <div class="wrap">
+      <div class="value-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>ป้องกันโรคเส้นดำ</b><span>โรคราเส้นดำ ใบร่วง เปลือกเน่า</span></div>
+      </div>
+      <div class="value-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 4 6 8 6 12a6 6 0 11-12 0c0-4 3-8 6-12z"/></svg>
+        <div><b>ฟื้นฟูหน้ายาง</b><span>ลดหน้าแห้ง เปลือกโทรม ฟื้นหน้ายางตายนิ่ง</span></div>
+      </div>
+      <div class="value-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 13l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>เพิ่มปริมาณน้ำยาง</b><span>ไหลต่อเนื่อง ยาวนาน สม่ำเสมอ</span></div>
+      </div>
+      <div class="value-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20c4-10 6-14 16-16M9 16c1-3 3-6 8-9" stroke-linecap="round"/></svg>
+        <div><b>เปลือกนิ่ม กรีดง่าย</b><span>ไหลดีตั้งแต่ครั้งแรกที่ใช้</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMULAS ============ -->
+<section class="formulas section-pad" id="formulas">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">สูตรปุ๋ยยางพารา</span>
+      <h2>4 สูตรปุ๋ย อ่านตัวเลขให้เป็น ใส่ให้ตรงจุด</h2>
+      <p>ตัวเลข 3 หลักบนกระสอบปุ๋ย คือสัดส่วน <b>N–P–K</b> หรือ ไนโตรเจน–ฟอสฟอรัส–โพแทสเซียม ยิ่งตัวเลขสูง ยิ่งเข้มข้น แต่ละสูตรเหมาะกับต้นยางคนละช่วงวัย เลือกผิดสูตร ต้นยางก็โตช้าหรือน้ำยางไม่มาตามที่ควร</p>
+    </div>
+
+    <div class="legend reveal">
+      <span><i class="dot-n"></i> N — ไนโตรเจน (ใบ ลำต้น)</span>
+      <span><i class="dot-p"></i> P — ฟอสฟอรัส (ราก)</span>
+      <span><i class="dot-k"></i> K — โพแทสเซียม (น้ำยาง เปลือก)</span>
+    </div>
+
+    <div class="formula-grid">
+
+      <div class="f-card reveal">
+        <div class="f-top">
+          <div class="f-num mono">15-15-15</div>
+          <div class="f-tag">ยางเล็ก · ปีที่ 1-6</div>
+        </div>
+        <div class="f-name">สูตรเสมอ — บำรุงรอบด้าน</div>
+        <div class="ratio-bar"><div class="seg seg-n" style="width:33.3%"></div><div class="seg seg-p" style="width:33.3%"></div><div class="seg seg-k" style="width:33.4%"></div></div>
+        <div class="ratio-labels"><span>N 15</span><span>P 15</span><span>K 15</span></div>
+        <div class="f-body">
+          <p><span class="label">ใช้ตอนไหน:</span> ต้นยางตั้งแต่ปลูกใหม่จนถึงก่อนเปิดกรีด เพราะมีธาตุหลักครบทั้ง 3 ตัวในสัดส่วนเท่ากัน ช่วยบำรุงต้นและรากไปพร้อมกัน</p>
+          <div class="f-note">ข้อสังเกต: N และ K ค่อนข้างน้อยเมื่อเทียบกับความต้องการจริงของยางพารา เกษตรกรส่วนใหญ่จึงผสมเสริมกับ 46-0-0 หรือปุ๋ยโพแทสเซียมในบางช่วง</div>
+        </div>
+      </div>
+
+      <div class="f-card reveal">
+        <div class="f-top">
+          <div class="f-num mono">46-0-0</div>
+          <div class="f-tag">เร่งใบ-ลำต้น</div>
+        </div>
+        <div class="f-name">ยูเรีย — ไนโตรเจนล้วน</div>
+        <div class="ratio-bar"><div class="seg seg-n" style="width:100%"></div></div>
+        <div class="ratio-labels"><span>N 46</span><span>P 0</span><span>K 0</span></div>
+        <div class="f-body">
+          <p><span class="label">ใช้ตอนไหน:</span> ต้นยางเล็กที่กำลังสร้างเรือนยอดและลำต้น ใช้เร่งใบเขียว กิ่งใบสมบูรณ์ หรือผสมร่วมกับสูตรอื่นเมื่อต้องการเติม N เพิ่มเฉพาะจุด</p>
+          <div class="f-note">ข้อสังเกต: ใส่เดี่ยว ๆ บ่อยเกินไปจะได้ใบงามแต่เปลือกไม่แข็งแรง ควรสลับกับสูตรที่มี P และ K เสมอ</div>
+        </div>
+      </div>
+
+      <div class="f-card reveal">
+        <div class="f-top">
+          <div class="f-num mono">15-7-18</div>
+          <div class="f-tag">เปิดกรีดแล้ว · ปีที่ 7+</div>
+        </div>
+        <div class="f-name">สูตรมาตรฐานต้นยางกรีด</div>
+        <div class="ratio-bar"><div class="seg seg-n" style="width:37.5%"></div><div class="seg seg-p" style="width:17.5%"></div><div class="seg seg-k" style="width:45%"></div></div>
+        <div class="ratio-labels"><span>N 15</span><span>P 7</span><span>K 18</span></div>
+        <div class="f-body">
+          <p><span class="label">ใช้ตอนไหน:</span> ยางที่เปิดกรีดแล้ว K สูงช่วยลำเลียงอาหารไปเลี้ยงเปลือกและน้ำยาง ทำให้เปลือกนิ่ม กรีดง่าย น้ำยางไหลดีและสม่ำเสมอ</p>
+          <div class="f-note">วิธีใส่ทั่วไป: ปีละ 2 ครั้ง ช่วงต้นฝนและปลายฝน หว่านรอบทรงพุ่ม ใช้ร่วมกับโปรซานทาหน้ายางเพื่อผลลัพธ์ที่ดีขึ้น</div>
+        </div>
+      </div>
+
+      <div class="f-card reveal">
+        <div class="f-top">
+          <div class="f-num mono">21-4-21</div>
+          <div class="f-tag">เปิดกรีดแล้ว · ฟื้นตัวไว</div>
+        </div>
+        <div class="f-name">สูตร K สูง เร่งฟื้นหน้ายาง</div>
+        <div class="ratio-bar"><div class="seg seg-n" style="width:45.6%"></div><div class="seg seg-p" style="width:8.8%"></div><div class="seg seg-k" style="width:45.6%"></div></div>
+        <div class="ratio-labels"><span>N 21</span><span>P 4</span><span>K 21</span></div>
+        <div class="f-body">
+          <p><span class="label">ใช้ตอนไหน:</span> ต้นยางเปิดกรีดที่ต้องการฟื้นตัวเร็ว เช่น หลังหน้าแล้งหรือผลัดใบ N ที่สูงกว่าช่วยให้ใบเขียวเข้มและฟื้นเรือนยอดได้ไว ส่วน K สูงยังช่วยดันน้ำยางได้ดีเหมือนกลุ่ม 15-7-18</p>
+          <div class="f-note">เหมาะกับ: พื้นที่ดินไม่ค่อยอุดมสมบูรณ์ หรือต้องการสร้างหน้ายางใหม่ให้เร็วขึ้นในระยะสั้น</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUIDE / ANALYSIS ============ -->
+<section class="guide section-pad on-dark" id="guide">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">วิเคราะห์การใช้งาน</span>
+      <h2>ใส่สูตรไหน ตอนช่วงไหนของอายุต้นยาง</h2>
+      <p>อายุต้นยางคือตัวกำหนดว่าควรเน้นธาตุอาหารตัวไหน ลำดับด้านล่างนี้เรียงตามช่วงชีวิตของต้นยางจริง ตั้งแต่ปลูกใหม่ไปจนถึงเปิดกรีด</p>
+    </div>
+
+    <div class="timeline">
+      <div class="t-row reveal">
+        <div class="t-age"><b>ปี 1-3</b><span>ยางเล็ก สร้างลำต้น</span></div>
+        <div class="t-content">
+          <h4>เร่งลำต้นให้โต รอบโคนใหญ่</h4>
+          <p>เป้าหมายหลักคือสร้างเนื้อไม้และรอบโคนต้นให้ใหญ่ก่อนถึงวัยกรีด ใส่ปุ๋ยหว่านรอบโคนต้น ห่างจากลำต้นประมาณ 30-50 ซม. แบ่งใส่ 3-4 ครั้งต่อปีตามช่วงฝน</p>
+          <div class="t-chips"><span class="chip">46-0-0</span><span class="chip">สลับกับ 15-15-15</span></div>
+        </div>
+      </div>
+
+      <div class="t-row reveal">
+        <div class="t-age"><b>ปี 4-6</b><span>ก่อนเปิดกรีด</span></div>
+        <div class="t-content">
+          <h4>บำรุงให้ครบ เตรียมเปลือกให้พร้อมกรีด</h4>
+          <p>ช่วงนี้ต้นยางต้องการธาตุอาหารครบทั้ง 3 ตัวเพื่อสร้างเปลือกให้หนาแน่นแข็งแรง ก่อนเข้าสู่วัยที่ต้องถูกกรีดทุกวัน หว่านห่างโคนต้น 50-80 ซม. ปีละ 2-3 ครั้ง ถ้าต้นโตช้าเสริม 46-0-0 ได้ในช่วงต้นฝน</p>
+          <div class="t-chips"><span class="chip">15-15-15</span><span class="chip">เสริม 46-0-0 ตามต้น</span></div>
+        </div>
+      </div>
+
+      <div class="t-row reveal">
+        <div class="t-age"><b>ปี 7+</b><span>เปิดกรีดแล้ว</span></div>
+        <div class="t-content">
+          <h4>เน้น K สูง ดันน้ำยาง พร้อมฟื้นหน้ายาง</h4>
+          <p>เมื่อเริ่มกรีดแล้ว ต้นยางต้องการโพแทสเซียมมากที่สุดเพื่อลำเลียงอาหารไปเลี้ยงน้ำยางและเปลือกที่ถูกกรีดซ้ำ ๆ หว่านรอบทรงพุ่มปีละ 2 ครั้ง ช่วงต้นฝนและปลายฝน ร่วมกับการทาโปรซานที่หน้ายางตามรอบกรีด เพื่อฟื้นฟูหน้ายางและป้องกันโรคไปพร้อมกัน</p>
+          <div class="t-chips"><span class="chip">15-7-18</span><span class="chip">หรือ 21-4-21</span><span class="chip">+ โปรซานทาหน้ายาง</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-foot reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4v6c0 6-3.5 9.5-8 10-4.5-.5-8-4-8-10V6l8-4z"/><path d="M9 12l2.2 2.2L15.5 9.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p><b>หลักจำง่าย ๆ:</b> ปุ๋ยทางราก บำรุงต้นจากด้านใน ส่วนโปรซานบำรุงและป้องกันโรคที่ "หน้ายาง" โดยตรง ใช้ปุ๋ยให้ถูกสูตรตามอายุต้น ควบคู่กับโปรซานในช่วงเปิดกรีด คือสูตรที่ได้ผลลัพธ์ดีที่สุด</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCT ============ -->
+<section class="product section-pad" id="product">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">รู้จักสินค้า</span>
+      <h2>โปรซาน สารเสริมประสิทธิภาพสำหรับยางพารา สูตรพรีเมียม</h2>
+      <p>ปุ๋ยทาหน้ายางที่ใช้คู่กับการใส่ปุ๋ยทางราก ช่วยฟื้นฟูหน้ายาง ป้องกันโรคเส้นดำ และเพิ่มปริมาณน้ำยางตั้งแต่ครั้งแรกที่ใช้</p>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-photo reveal">
+        <div class="ring"></div>
+        <img src="data:image/png;base64,__BOTTLE_IMG__" alt="ขวดโปรซาน 500 มิลลิลิตร">
+        <div class="price-tag"><b>280.-</b><span>ต่อขวด</span></div>
+      </div>
+
+      <div class="reveal">
+        <div class="product-feats">
+          <div class="pf-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"/></svg>
+            <b>ป้องกันโรคเส้นดำ</b>
+            <span>โรคราเส้นดำ โรคใบร่วง โรคเปลือกเน่า</span>
+          </div>
+          <div class="pf-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 4 6 8 6 12a6 6 0 11-12 0c0-4 3-8 6-12z"/></svg>
+            <b>ฟื้นฟูหน้ายาง</b>
+            <span>ลดอาการหน้าแห้ง เปลือกโทรม ฟื้นหน้ายางตายนิ่ง กระตุ้นการเจริญของเปลือก</span>
+          </div>
+          <div class="pf-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 13l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <b>เพิ่มปริมาณน้ำยาง</b>
+            <span>น้ำยางไหลต่อเนื่อง ยาวนาน สม่ำเสมอทุกรอบกรีด</span>
+          </div>
+          <div class="pf-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20c4-10 6-14 16-16M9 16c1-3 3-6 8-9" stroke-linecap="round"/></svg>
+            <b>เปลือกนิ่ม กรีดง่าย</b>
+            <span>ช่วยให้น้ำยางไหลดีตั้งแต่ครั้งแรกที่ใช้</span>
+          </div>
+        </div>
+
+        <div class="spec-row">
+          <div><b>500 มล.</b><span>ปริมาตรต่อขวด</span></div>
+          <div><b>~1,500 ต้น</b><span>ใช้ได้ต่อขวด</span></div>
+          <div><b>แปรงทาหน้ายาง</b><span>แถมทุกขวด</span></div>
+          <div><b>ส่งทั่วประเทศ</b><span>มีจัดส่งทุกพื้นที่</span></div>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:0;">
+          <a href="tel:0934320869" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .35 1.99.66 2.94a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.14-1.13a2 2 0 0 1 2.11-.45c.95.31 1.94.53 2.94.66A2 2 0 0 1 22 16.92z"/></svg>
+            โทรสั่งซื้อ 093-432-0869
+          </a>
+          <a href="#contact" class="btn btn-ghost">ดูช่องทางอื่น</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / FOOTER ============ -->
+<footer class="contact section-pad" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="eyebrow" style="color:var(--gold-300);">ติดต่อสั่งซื้อ</span>
+        <h2>พร้อมให้คำปรึกษาเรื่องสูตรปุ๋ยและการใช้โปรซาน</h2>
+        <p>ทักแชทหรือโทรได้ทุกวัน ทีมงานช่วยแนะนำสูตรปุ๋ยให้เหมาะกับอายุต้นยางและสภาพดินของแต่ละสวน พร้อมจัดส่งทั่วประเทศ</p>
+        <div class="contact-actions">
+          <a href="tel:0934320869" class="btn btn-primary">โทร 093-432-0869</a>
+          <a href="#" class="btn btn-ghost">โปรซาน ปุ๋ยทาหน้ายาง บน Facebook</a>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="c-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.13 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.81 8.44-4.94 8.44-9.94z"/></svg></div>
+          <div><b>โปรซาน ปุ๋ยทาหน้ายาง</b><span>เพจ Facebook อัปเดตโปรโมชั่นและสูตรปุ๋ย</span></div>
+        </div>
+        <div class="c-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .35 1.99.66 2.94a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.14-1.13a2 2 0 0 1 2.11-.45c.95.31 1.94.53 2.94.66A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><b>093-432-0869</b><span>โทรหรือทักไลน์ได้ทุกวัน</span></div>
+        </div>
+        <div class="c-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0z"/><path d="M12 8v4l3 2" stroke-linecap="round"/></svg></div>
+          <div><b>จัดส่งทั่วประเทศ</b><span>แถมแปรงทาหน้ายางทุกขวด</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bar">
+      <span>© 2026 โปรซาน · ปุ๋ยทาหน้ายาง</span>
+      <span>เว็บไซต์นี้จัดทำขึ้นเพื่อแนะนำสูตรปุ๋ยและสินค้าโปรซานเท่านั้น</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // active nav highlight + reveal on scroll
+  const sections = document.querySelectorAll('section, footer');
+  const navItems = document.querySelectorAll('[data-nav]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+      }
+      if(entry.target.id && entry.isIntersecting && entry.intersectionRatio > 0.3){
+        navItems.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, {threshold:[0.15,0.3], rootMargin:'-80px 0px -40% 0px'});
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  sections.forEach(s => { if(s.id) io.observe(s); });
+</script>
+
+</body>
+</html>
